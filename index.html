@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swaad Express | Authentic Indian Food Delivery</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        saffron: {
+                            50: '#fff3ef',
+                            100: '#ffe4db',
+                            500: '#FF5722',
+                            600: '#e64a19',
+                            700: '#d84315',
+                        },
+                        amberwarm: '#FFC107',
+                        charcoal: '#1E1E24',
+                        offwhite: '#FAFAFA'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #1E1E24;
+        }
+
+        /* Glassmorphism Header */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Hide Scrollbar for Horizontal Category Strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Veg / Non-Veg Official Indian FSSAI Style Indicators */
+        .veg-badge {
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid #16a34a;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+        .veg-badge::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: #16a34a;
+            border-radius: 50%;
+        }
+
+        .nonveg-badge {
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid #dc2626;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+        .nonveg-badge::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 4.5px solid transparent;
+            border-right: 4.5px solid transparent;
+            border-bottom: 8px solid #dc2626;
+        }
+
+        /* Pulse animation for live tracking */
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(255, 87, 34, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 87, 34, 0); }
+        }
+        .pulse-saffron {
+            animation: pulseRing 2s infinite;
+        }
+
+        /* Custom Scrollbar for Cart Drawer */
+        .cart-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .cart-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-saffron-500 selection:text-white">
+
+    
+    <header class="sticky top-0 z-40 glass-header border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+                
+                <!-- Brand Logo & Location Selector -->
+                <div class="flex items-center gap-4 lg:gap-6">
+                    <a href="#" class="flex items-center gap-2.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-saffron-500 to-amber-500 flex items-center justify-center text-white shadow-md shadow-saffron-500/30 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-bowl-food text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-charcoal">
+                                Swaad<span class="text-saffron-500">Express</span>
+                            </span>
+                            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 -mt-1 hidden sm:block">Ghar Jaisa Swaad, Superfast</p>
+                        </div>
+                    </a>
+
+                    <!-- City Location Dropdown -->
+                    <div class="hidden md:flex items-center gap-2 pl-4 border-l border-slate-200">
+                        <i class="fa-solid fa-location-dot text-saffron-500 animate-bounce"></i>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Delivering to</span>
+                            <select id="location-select" aria-label="Select Delivery City" class="text-sm font-bold text-charcoal bg-transparent focus:outline-none cursor-pointer pr-1">
+                                <option value="Jamshedpur" selected>Jamshedpur, Bistupur</option>
+                                <option value="Ranchi">Ranchi, Lalpur</option>
+                                <option value="Kolkata">Kolkata, Park Street</option>
+                                <option value="Delhi">New Delhi, Connaught Place</option>
+                                <option value="Bengaluru">Bengaluru, Indiranagar</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Search Bar (Desktop) -->
+                <div class="hidden sm:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-input" placeholder="Search for Biryani, Paneer, Dosa, or Restaurant..." 
+                               class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-100/90 border border-slate-200/80 text-sm text-charcoal placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-saffron-500/40 focus:border-saffron-500 transition-all">
+                        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-charcoal text-xs">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Action Buttons: Offers & Cart -->
+                <div class="flex items-center gap-2.5 sm:gap-4">
+                    <a href="#menu-section" class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-saffron-500 transition-colors">
+                        <i class="fa-solid fa-percent text-saffron-500"></i>
+                        <span>Offers</span>
+                    </a>
+
+                    <!-- Cart Trigger Button -->
+                    <button id="open-cart-btn" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-charcoal hover:bg-saffron-500 text-white font-semibold text-sm shadow-md transition-all duration-200 active:scale-95">
+                        <i class="fa-solid fa-bag-shopping text-amberwarm"></i>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="nav-cart-count" class="px-2 py-0.5 text-xs font-extrabold rounded-full bg-saffron-500 text-white border border-white/20">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Location & Search Row -->
+            <div class="sm:hidden pb-3 space-y-2">
+                <div class="flex items-center justify-between text-xs bg-saffron-50 px-3 py-1.5 rounded-lg border border-saffron-100">
+                    <span class="flex items-center gap-1.5 font-semibold text-charcoal">
+                        <i class="fa-solid fa-location-dot text-saffron-500"></i>
+                        <select id="mobile-location-select" class="bg-transparent font-bold focus:outline-none">
+                            <option value="Jamshedpur" selected>Jamshedpur, Bistupur</option>
+                            <option value="Ranchi">Ranchi, Lalpur</option>
+                            <option value="Kolkata">Kolkata, Park Street</option>
+                            <option value="Delhi">New Delhi, CP</option>
+                        </select>
+                    </span>
+                    <span class="text-saffron-600 font-bold">25-30 Mins Delivery</span>
+                </div>
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="mobile-search-input" placeholder="Search dishes or restaurants..." 
+                           class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-saffron-500">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO BANNER & PROMO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-charcoal via-[#26252d] to-[#1a191f] text-white">
+        <!-- Decorative Warm Glows -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-saffron-500/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left Hero Text -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amberwarm text-xs font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                        <span>Hot & Fresh in <span id="hero-city-name">Jamshedpur</span></span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-tight tracking-tight">
+                        Craving Authentic <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-saffron-500 via-amber-400 to-amberwarm">Indian Flavours?</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        From royal Hyderabadi Dum Biryani to buttery Paneer Tikka Masala and crispy Masala Dosa—delivered piping hot to your doorstep in 30 minutes.
+                    </p>
+
+                    <!-- Quick Promo Code Banner with One-Click Copy -->
+                    <div class="inline-flex flex-col sm:flex-row items-center gap-3 p-3 sm:px-4 sm:py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-amber-400/30 max-w-lg mx-auto lg:mx-0">
+                        <div class="flex items-center gap-2.5 text-left">
+                            <span class="w-9 h-9 rounded-xl bg-amberwarm text-charcoal flex items-center justify-center font-extrabold text-sm shrink-0">
+                                50%
+                            </span>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-white">50% OFF on your first order!</p>
+                                <p class="text-[11px] text-slate-300">Use code <span class="font-mono font-bold text-amberwarm">SWAAD50</span> (Up to ₹150)</p>
+                            </div>
+                        </div>
+                        <button id="copy-promo-btn" data-code="SWAAD50" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-bold tracking-wide uppercase shadow-lg shadow-saffron-500/30 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy Code</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Hero Featured Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-white/15 shadow-2xl bg-gradient-to-br from-saffron-600 to-amber-600 aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] group">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80" 
+                             alt="Royal Indian Thali & Biryani Feast" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.style.display='none'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent flex flex-col justify-end p-5 sm:p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-500 text-white text-[10px] font-extrabold uppercase tracking-wider">Bestseller</span>
+                                    <h3 class="font-display font-bold text-lg sm:text-xl text-white mt-1">Royal Nawabi Feast</h3>
+                                    <p class="text-xs text-slate-300">Starting at just ₹149 • Free Delivery above ₹299</p>
+                                </div>
+                                <a href="#menu-section" class="w-11 h-11 rounded-full bg-amberwarm text-charcoal flex items-center justify-center font-bold shadow-lg hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. CATEGORY FILTER & CONTROLS BAR ==================== -->
+    <section id="menu-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+        
+        <!-- Category Pills Strip -->
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-bold text-lg sm:text-xl text-charcoal">What's on your mind?</h2>
+            <span id="dish-count-label" class="text-xs font-semibold text-slate-500">Showing 14 dishes</span>
+        </div>
+
+        <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3">
+            <button data-category="All" class="cat-pill active shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold bg-saffron-500 text-white shadow-md shadow-saffron-500/25 flex items-center gap-2 transition-all">
+                <span>🍽️</span> All Dishes
+            </button>
+            <button data-category="Biryani" class="cat-pill shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-charcoal border border-slate-200 hover:border-saffron-500 flex items-center gap-2 transition-all">
+                <span>🍲</span> Biryani
+            </button>
+            <button data-category="North Indian" class="cat-pill shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-charcoal border border-slate-200 hover:border-saffron-500 flex items-center gap-2 transition-all">
+                <span>🍛</span> North Indian
+            </button>
+            <button data-category="South Indian" class="cat-pill shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-charcoal border border-slate-200 hover:border-saffron-500 flex items-center gap-2 transition-all">
+                <span>🥞</span> South Indian
+            </button>
+            <button data-category="Street Food" class="cat-pill shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-charcoal border border-slate-200 hover:border-saffron-500 flex items-center gap-2 transition-all">
+                <span>🥟</span> Street Food
+            </button>
+            <button data-category="Chinese" class="cat-pill shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-charcoal border border-slate-200 hover:border-saffron-500 flex items-center gap-2 transition-all">
+                <span>🍜</span> Indo-Chinese
+            </button>
+            <button data-category="Desserts & Beverages" class="cat-pill shrink-0 px-4 py-2.5 rounded-2xl text-sm font-semibold bg-white text-charcoal border border-slate-200 hover:border-saffron-500 flex items-center gap-2 transition-all">
+                <span>🍨</span> Desserts & Drinks
+            </button>
+        </div>
+
+        <!-- Filter & Sort Toolbar -->
+        <div class="mt-4 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            
+            <!-- Pure Veg Toggle Switch -->
+            <div class="flex items-center gap-3">
+                <label for="veg-toggle" class="inline-flex items-center cursor-pointer select-none gap-2.5">
+                    <div class="relative">
+                        <input type="checkbox" id="veg-toggle" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:bg-emerald-600 transition-colors"></div>
+                        <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5 shadow"></div>
+                    </div>
+                    <span class="flex items-center gap-1.5 text-sm font-bold text-charcoal">
+                        <span class="veg-badge"></span> Pure Veg Only
+                    </span>
+                </label>
+
+                <button id="bestseller-filter-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 text-slate-600 hover:border-amber-500 hover:text-amber-600 transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-star text-amber-400"></i> Bestsellers
+                </button>
+            </div>
+
+            <!-- Sort By Dropdown -->
+            <div class="flex items-center gap-2 ml-auto">
+                <label for="sort-select" class="text-xs font-semibold text-slate-500 hidden sm:inline">Sort by:</label>
+                <div class="relative">
+                    <select id="sort-select" class="appearance-none pl-3.5 pr-8 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-charcoal focus:outline-none focus:border-saffron-500 cursor-pointer">
+                        <option value="relevance">Relevance</option>
+                        <option value="rating">Rating: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="delivery">Fastest Delivery</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 pointer-events-none"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. FOOD MENU & RESTAURANT CARDS GRID ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24">
+        <!-- Empty State (Shown when search/filter returns 0 results) -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+            <div class="w-16 h-16 mx-auto rounded-full bg-saffron-50 text-saffron-500 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-charcoal">No matching dishes found</h3>
+            <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try clearing your search term or turning off the Pure Veg filter to explore more delicious options.</p>
+            <button id="reset-filters-btn" class="mt-5 px-5 py-2.5 rounded-xl bg-saffron-500 text-white text-sm font-bold hover:bg-saffron-600 transition-colors">
+                Reset All Filters
+            </button>
+        </div>
+
+        <!-- Food Items Grid -->
+        <div id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Floating Bottom Cart Bar (Mobile Convenience) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-30 md:hidden hidden">
+        <button id="mobile-floating-cart-btn" class="w-full py-3.5 px-5 rounded-2xl bg-saffron-500 text-white shadow-2xl shadow-saffron-500/40 flex items-center justify-between font-bold">
+            <div class="flex items-center gap-2 text-sm">
+                <span id="floating-item-count">0 Items</span>
+                <span>•</span>
+                <span id="floating-total-price">₹0</span>
+            </div>
+            <span class="flex items-center gap-1.5 text-sm">
+                View Cart <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </button>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-charcoal text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-saffron-500 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">Swaad<span class="text-saffron-500">Express</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-xs">
+                        Delivering authentic regional Indian delicacies from top-rated kitchens straight to your doorstep with hygiene & speed.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-3">Available Promo Codes</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><span class="font-mono text-amberwarm font-bold">SWAAD50</span> — 50% OFF up to ₹150 on any order</li>
+                        <li><span class="font-mono text-emerald-400 font-bold">FREEDEL</span> — Zero Delivery Fee on any order</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-3">Customer Support</h4>
+                    <p class="text-xs text-slate-400">24/7 Live Order Assistance</p>
+                    <p class="text-sm font-bold text-white mt-1"><i class="fa-solid fa-phone text-saffron-500 mr-1.5"></i> 1800-120-SWAAD</p>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>&copy; 2026 Swaad Express Foods Pvt. Ltd. All rights reserved.</p>
+                <p>Made with <i class="fa-solid fa-heart text-saffron-500"></i> for Indian Food Lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 5. SLIDE-OVER CART & CHECKOUT DRAWER ==================== -->
+    <div id="cart-backdrop" class="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-offwhite">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-saffron-500 text-lg"></i>
+                <h2 class="font-display font-bold text-lg text-charcoal">Your Food Cart</h2>
+                <span id="drawer-cart-badge" class="px-2 py-0.5 rounded-full bg-saffron-100 text-saffron-600 text-xs font-extrabold">0</span>
+            </div>
+            <button id="close-cart-btn" aria-label="Close Cart" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-charcoal flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Empty Cart View -->
+        <div id="empty-cart-view" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+            <div class="w-24 h-24 rounded-full bg-saffron-50 text-saffron-500 flex items-center justify-center text-4xl mb-4">
+                <i class="fa-solid fa-plate-wheat"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-charcoal">Your plate is empty!</h3>
+            <p class="text-sm text-slate-500 mt-1.5 max-w-xs">Looks like you haven't added any delicious dishes yet. Explore our menu and satisfy your cravings.</p>
+            <button id="browse-menu-btn" class="mt-6 px-6 py-3 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-bold shadow-lg shadow-saffron-500/25 transition-all">
+                Browse Delicious Menu
+            </button>
+        </div>
+
+        <!-- Filled Cart Scrollable Body -->
+        <div id="filled-cart-view" class="hidden flex-1 overflow-y-auto cart-scroll p-5 space-y-5">
+            
+            <!-- Free Delivery Progress Banner -->
+            <div id="free-delivery-banner" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-truck-fast text-emerald-600 text-sm"></i>
+                <span id="free-delivery-text">Add items worth ₹299 for FREE Delivery!</span>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cart-items-list" class="space-y-3">
+                <!-- Cart items injected here -->
+            </div>
+
+            <!-- Promo Code Input Box -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <label class="text-xs font-bold text-charcoal flex items-center gap-1.5">
+                    <i class="fa-solid fa-ticket text-saffron-500"></i> Apply Coupon Code
+                </label>
+                <div class="flex gap-2">
+                    <input type="text" id="promo-input" placeholder="Try SWAAD50 or FREEDEL" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono uppercase focus:outline-none focus:border-saffron-500">
+                    <button id="apply-promo-btn" class="px-4 py-2 rounded-xl bg-charcoal hover:bg-saffron-500 text-white text-xs font-bold transition-colors">
+                        Apply
+                    </button>
+                </div>
+                <div id="applied-promo-tag" class="hidden items-center justify-between bg-emerald-100/80 text-emerald-800 px-3 py-1.5 rounded-lg text-xs font-bold">
+                    <span id="applied-promo-desc">Code SWAAD50 applied!</span>
+                    <button id="remove-promo-btn" class="text-rose-600 hover:underline ml-2">Remove</button>
+                </div>
+            </div>
+
+            <!-- Indian Bill Breakdown -->
+            <div class="p-4 rounded-2xl bg-offwhite border border-slate-200 space-y-2.5 text-sm">
+                <h4 class="font-bold text-charcoal text-xs uppercase tracking-wider text-slate-500">Bill Details</h4>
+                <div class="flex justify-between text-slate-600">
+                    <span>Item Total</span>
+                    <span id="bill-item-total" class="font-semibold">₹0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Delivery Partner Fee</span>
+                    <span id="bill-delivery-fee" class="font-semibold">₹30</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>Govt. Taxes & GST (5%)</span>
+                    <span id="bill-gst" class="font-semibold">₹0</span>
+                </div>
+                <div id="bill-discount-row" class="hidden flex justify-between text-emerald-600 font-bold">
+                    <span>Coupon Discount</span>
+                    <span id="bill-discount">-₹0</span>
+                </div>
+                <div class="pt-2.5 border-t border-slate-200 flex justify-between items-center font-display font-extrabold text-base text-charcoal">
+                    <span>To Pay</span>
+                    <span id="bill-grand-total" class="text-saffron-600 text-lg">₹0</span>
+                </div>
+            </div>
+
+            <!-- Delivery Address & Payment Form -->
+            <form id="checkout-form" class="p-4 rounded-2xl bg-white border border-slate-200 space-y-3">
+                <h4 class="font-bold text-charcoal text-xs uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                    <i class="fa-solid fa-house-chimney text-saffron-500"></i> Delivery Details
+                </h4>
+                <div>
+                    <input type="text" id="cust-name" required placeholder="Your Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-saffron-500">
+                </div>
+                <div>
+                    <input type="tel" id="cust-phone" required placeholder="10-Digit Mobile Number *" pattern="[0-9]{10}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-saffron-500">
+                </div>
+                <div>
+                    <textarea id="cust-address" required rows="2" placeholder="House/Flat No., Street, Landmark *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-saffron-500"></textarea>
+                </div>
+
+                <!-- Payment Method Selector -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1.5">Payment Mode</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="UPI (GPay / PhonePe)" checked class="peer sr-only">
+                            <div class="p-2 rounded-xl border border-slate-200 text-center text-[11px] font-bold peer-checked:border-saffron-500 peer-checked:bg-saffron-50 peer-checked:text-saffron-600 transition-all">
+                                <i class="fa-solid fa-mobile-screen-button block text-sm mb-0.5"></i> UPI
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Cash on Delivery" class="peer sr-only">
+                            <div class="p-2 rounded-xl border border-slate-200 text-center text-[11px] font-bold peer-checked:border-saffron-500 peer-checked:bg-saffron-50 peer-checked:text-saffron-600 transition-all">
+                                <i class="fa-solid fa-money-bill-wave block text-sm mb-0.5"></i> COD
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Credit / Debit Card" class="peer sr-only">
+                            <div class="p-2 rounded-xl border border-slate-200 text-center text-[11px] font-bold peer-checked:border-saffron-500 peer-checked:bg-saffron-50 peer-checked:text-saffron-600 transition-all">
+                                <i class="fa-regular fa-credit-card block text-sm mb-0.5"></i> Card
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Place Order Button -->
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-saffron-500 to-saffron-600 hover:from-saffron-600 hover:to-saffron-700 text-white font-display font-bold text-sm shadow-lg shadow-saffron-500/30 flex items-center justify-between transition-all active:scale-98">
+                    <span id="checkout-btn-total">₹0</span>
+                    <span class="flex items-center gap-1.5">Place Order <i class="fa-solid fa-circle-arrow-right"></i></span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- ==================== 6. LIVE ORDER TRACKING MODAL ==================== -->
+    <div id="tracking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeIn">
+            
+            <!-- Top Banner -->
+            <div class="bg-gradient-to-r from-saffron-500 to-amber-500 p-6 text-white relative">
+                <button id="close-tracking-btn" aria-label="Close Tracking" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 text-white flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider bg-black/20 w-fit px-3 py-1 rounded-full mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+                    Live Order Tracking
+                </div>
+                <h3 class="font-display font-extrabold text-2xl">Order #<span id="track-order-id">SW8492</span></h3>
+                <p class="text-xs text-white/90 mt-1">Estimated Arrival: <span id="track-eta" class="font-extrabold underline">24 mins</span></p>
+            </div>
+
+            <!-- Live Animated Timeline Steps -->
+            <div class="p-6 space-y-6">
+                <div class="relative pl-8 space-y-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+                    
+                    <!-- Step 1 -->
+                    <div id="step-1" class="relative">
+                        <span class="step-dot absolute -left-8 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shadow">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <h4 class="font-bold text-sm text-charcoal">Order Confirmed</h4>
+                        <p class="text-xs text-slate-500">Restaurant has accepted your order & payment.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div id="step-2" class="relative opacity-50 transition-opacity duration-500">
+                        <span class="step-dot absolute -left-8 w-6 h-6 rounded-full bg-slate-300 text-white flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-fire-burner"></i>
+                        </span>
+                        <h4 class="font-bold text-sm text-charcoal">Preparing your Swaad</h4>
+                        <p class="text-xs text-slate-500">Chef is freshly cooking & packing your meal with care.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div id="step-3" class="relative opacity-50 transition-opacity duration-500">
+                        <span class="step-dot absolute -left-8 w-6 h-6 rounded-full bg-slate-300 text-white flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </span>
+                        <h4 class="font-bold text-sm text-charcoal">Out for Delivery</h4>
+                        <p class="text-xs text-slate-500">Delivery partner <span class="font-semibold text-charcoal">Vikram Kumar</span> is on the way!</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div id="step-4" class="relative opacity-50 transition-opacity duration-500">
+                        <span class="step-dot absolute -left-8 w-6 h-6 rounded-full bg-slate-300 text-white flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-face-smile-beam"></i>
+                        </span>
+                        <h4 class="font-bold text-sm text-charcoal">Delivered!</h4>
+                        <p class="text-xs text-slate-500">Enjoy your hot & delicious meal from Swaad Express.</p>
+                    </div>
+
+                </div>
+
+                <!-- Order Summary Box -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Delivering to:</span>
+                        <span id="track-cust-name" class="font-bold text-charcoal">Customer</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Payment Mode:</span>
+                        <span id="track-payment-mode" class="font-bold text-emerald-600">UPI</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Total Paid:</span>
+                        <span id="track-total-paid" class="font-extrabold text-saffron-600">₹0</span>
+                    </div>
+                </div>
+
+                <button id="order-more-btn" class="w-full py-3 rounded-xl bg-charcoal hover:bg-saffron-500 text-white text-sm font-bold transition-colors">
+                    Order More Food
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        /* ----------------------------------------------------------------------
+           1. AUTHENTIC INDIAN MENU DATASET (14 Curated Dishes)
+        ---------------------------------------------------------------------- */
+        const menuItems = [
+            {
+                id: 1,
+                name: "Hyderabadi Chicken Dum Biryani",
+                restaurant: "Behrouz Royal Kitchen",
+                category: "Biryani",
+                price: 299,
+                rating: 4.8,
+                reviews: "1.4k",
+                deliveryTime: 28,
+                isVeg: false,
+                bestseller: true,
+                desc: "Aromatic long-grain basmati rice slow-cooked in dum with tender spiced chicken, saffron & caramelized onions.",
+                image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-orange-600 to-amber-500"
+            },
+            {
+                id: 2,
+                name: "Paneer Tikka Butter Masala",
+                restaurant: "Pind Balluchi Express",
+                category: "North Indian",
+                price: 249,
+                rating: 4.7,
+                reviews: "980",
+                deliveryTime: 25,
+                isVeg: true,
+                bestseller: true,
+                desc: "Char-grilled cottage cheese cubes simmered in rich, velvety tomato-cashew makhani gravy with fresh cream.",
+                image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-red-600 to-orange-500"
+            },
+            {
+                id: 3,
+                name: "Mysore Masala Dosa Combo",
+                restaurant: "Sagar Ratna South",
+                category: "South Indian",
+                price: 159,
+                rating: 4.6,
+                reviews: "1.1k",
+                deliveryTime: 20,
+                isVeg: true,
+                bestseller: true,
+                desc: "Crispy golden rice-lentil crepe layered with spicy red garlic chutney & potato masala, served with sambar & 3 chutneys.",
+                image: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-amber-500 to-yellow-500"
+            },
+            {
+                id: 4,
+                name: "Old Delhi Butter Chicken & Naan",
+                restaurant: "Moti Mahal Delux",
+                category: "North Indian",
+                price: 339,
+                rating: 4.9,
+                reviews: "2.1k",
+                deliveryTime: 32,
+                isVeg: false,
+                bestseller: true,
+                desc: "Iconic tandoori chicken tikka tossed in silky butter-tomato gravy, paired with 2 freshly baked Garlic Naans.",
+                image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-orange-700 to-red-500"
+            },
+            {
+                id: 5,
+                name: "Subz Nawabi Veg Dum Biryani",
+                restaurant: "Biryani Blues",
+                category: "Biryani",
+                price: 229,
+                rating: 4.5,
+                reviews: "740",
+                deliveryTime: 26,
+                isVeg: true,
+                bestseller: false,
+                desc: "Fragrant saffron basmati rice layered with garden vegetables, paneer cubes, mint & roasted cashews. Served with raita.",
+                image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-emerald-600 to-teal-500"
+            },
+            {
+                id: 6,
+                name: "Mumbai Vada Pav & Cutting Chai",
+                restaurant: "Chaat Bazaar",
+                category: "Street Food",
+                price: 99,
+                rating: 4.6,
+                reviews: "860",
+                deliveryTime: 18,
+                isVeg: true,
+                bestseller: true,
+                desc: "2 spicy batata vadas tucked in soft ladi pav with dry garlic peanut chutney, fried green chillies & masala chai.",
+                image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-amber-600 to-orange-500"
+            },
+            {
+                id: 7,
+                name: "Chilli Paneer & Hakka Noodles",
+                restaurant: "Wok & Dragon Desi",
+                category: "Chinese",
+                price: 219,
+                rating: 4.4,
+                reviews: "620",
+                deliveryTime: 24,
+                isVeg: true,
+                bestseller: false,
+                desc: "Wok-tossed Indo-Chinese street style hakka noodles paired with crispy cottage cheese in spicy soy-chilli sauce.",
+                image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-rose-600 to-orange-500"
+            },
+            {
+                id: 8,
+                name: "Punjabi Chole Bhature (2 Pcs)",
+                restaurant: "Haldiram's Express",
+                category: "Street Food",
+                price: 149,
+                rating: 4.8,
+                reviews: "1.9k",
+                deliveryTime: 22,
+                isVeg: true,
+                bestseller: true,
+                desc: "Fluffy golden fried bhature served with spicy Pindi chole, tangy mango pickle, sliced onions & green chutney.",
+                image: "https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-amber-500 to-orange-600"
+            },
+            {
+                id: 9,
+                name: "Steamed Ghee Podi Idli (4 Pcs)",
+                restaurant: "Madras Cafe",
+                category: "South Indian",
+                price: 119,
+                rating: 4.5,
+                reviews: "510",
+                deliveryTime: 19,
+                isVeg: true,
+                bestseller: false,
+                desc: "Pillow-soft steamed rice idlis tossed in aromatic roasted lentil gunpowder (podi) and pure desi cow ghee.",
+                image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-yellow-500 to-amber-500"
+            },
+            {
+                id: 10,
+                name: "Schezwan Chicken Fried Rice",
+                restaurant: "Mainland Desi Wok",
+                category: "Chinese",
+                price: 239,
+                rating: 4.5,
+                reviews: "490",
+                deliveryTime: 27,
+                isVeg: false,
+                bestseller: false,
+                desc: "Fiery wok-tossed rice with diced chicken, scrambled egg, spring onions & house-made red Schezwan pepper sauce.",
+                image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-red-700 to-orange-600"
+            },
+            {
+                id: 11,
+                name: "Dal Makhani & Jeera Rice Bowl",
+                restaurant: "Ghar Ka Khana",
+                category: "North Indian",
+                price: 189,
+                rating: 4.7,
+                reviews: "830",
+                deliveryTime: 23,
+                isVeg: true,
+                bestseller: false,
+                desc: "24-hour slow-simmered black urad lentils enriched with white butter and cream, served over cumin-tempered basmati rice.",
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-amber-700 to-yellow-600"
+            },
+            {
+                id: 12,
+                name: "Hot Gulab Jamun with Rabri",
+                restaurant: "Kesar Sweet House",
+                category: "Desserts & Beverages",
+                price: 129,
+                rating: 4.9,
+                reviews: "1.3k",
+                deliveryTime: 18,
+                isVeg: true,
+                bestseller: true,
+                desc: "2 melt-in-the-mouth khoya gulab jamuns served warm atop chilled saffron-cardamom thickened milk rabri.",
+                image: "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-amber-500 to-rose-500"
+            },
+            {
+                id: 13,
+                name: "Alphonso Mango Mastani Lassi",
+                restaurant: "Kesar Sweet House",
+                category: "Desserts & Beverages",
+                price: 109,
+                rating: 4.7,
+                reviews: "670",
+                deliveryTime: 16,
+                isVeg: true,
+                bestseller: false,
+                desc: "Thick creamy Punjabi yogurt lassi blended with Ratnagiri Alphonso mango pulp, topped with pistachios & tutty-fruity.",
+                image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-yellow-400 to-orange-500"
+            },
+            {
+                id: 14,
+                name: "Kolkata Mutton Kosha Biryani",
+                restaurant: "Arsalan Heritage",
+                category: "Biryani",
+                price: 369,
+                rating: 4.9,
+                reviews: "1.6k",
+                deliveryTime: 35,
+                isVeg: false,
+                bestseller: true,
+                desc: "Authentic Kolkata-style aromatic biryani featuring succulent slow-braised mutton & the signature golden spiced potato.",
+                image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=700&q=80",
+                fallbackGradient: "from-orange-800 to-amber-600"
+            }
+        ];
+
+        /* ----------------------------------------------------------------------
+           2. APPLICATION STATE
+        ---------------------------------------------------------------------- */
+        let state = {
+            selectedCategory: 'All',
+            searchQuery: '',
+            pureVegOnly: false,
+            bestsellerOnly: false,
+            sortBy: 'relevance',
+            cart: {}, // { itemId: quantity }
+            appliedPromo: null, // 'SWAAD50' or 'FREEDEL'
+            city: 'Jamshedpur'
+        };
+
+        // Load persisted cart if available
+        try {
+            const savedCart = localStorage.getItem('swaadExpressCart');
+            if (savedCart) state.cart = JSON.parse(savedCart);
+        } catch (e) {
+            console.warn('Storage unavailable', e);
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem('swaadExpressCart', JSON.stringify(state.cart));
+            } catch (e) {}
+        }
+
+        /* ----------------------------------------------------------------------
+           3. DOM ELEMENT REFERENCES
+        ---------------------------------------------------------------------- */
+        const foodGrid = document.getElementById('food-grid');
+        const emptyState = document.getElementById('empty-state');
+        const dishCountLabel = document.getElementById('dish-count-label');
+        const searchInput = document.getElementById('search-input');
+        const mobileSearchInput = document.getElementById('mobile-search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+        const vegToggle = document.getElementById('veg-toggle');
+        const bestsellerBtn = document.getElementById('bestseller-filter-btn');
+        const sortSelect = document.getElementById('sort-select');
+        const categoryPills = document.querySelectorAll('.cat-pill');
+
+        /* ----------------------------------------------------------------------
+           4. RENDER FOOD MENU GRID
+        ---------------------------------------------------------------------- */
+        function getFilteredMenu() {
+            let filtered = menuItems.filter(item => {
+                // Category filter
+                if (state.selectedCategory !== 'All' && item.category !== state.selectedCategory) {
+                    return false;
+                }
+                // Pure Veg filter
+                if (state.pureVegOnly && !item.isVeg) {
+                    return false;
+                }
+                // Bestseller filter
+                if (state.bestsellerOnly && !item.bestseller) {
+                    return false;
+                }
+                // Search query filter
+                if (state.searchQuery.trim() !== '') {
+                    const q = state.searchQuery.toLowerCase();
+                    const matchName = item.name.toLowerCase().includes(q);
+                    const matchRest = item.restaurant.toLowerCase().includes(q);
+                    const matchCat = item.category.toLowerCase().includes(q);
+                    if (!matchName && !matchRest && !matchCat) return false;
+                }
+                return true;
+            });
+
+            // Sorting
+            switch (state.sortBy) {
+                case 'rating':
+                    filtered.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'delivery':
+                    filtered.sort((a, b) => a.deliveryTime - b.deliveryTime);
+                    break;
+                default:
+                    // Relevance (keep default order)
+                    break;
+            }
+            return filtered;
+        }
+
+        function renderFoodGrid() {
+            const items = getFilteredMenu();
+            dishCountLabel.textContent = `Showing ${items.length} ${items.length === 1 ? 'dish' : 'dishes'}`;
+
+            if (items.length === 0) {
+                foodGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            foodGrid.innerHTML = items.map(item => {
+                const qty = state.cart[item.id] || 0;
+                const vegClass = item.isVeg ? 'veg-badge' : 'nonveg-badge';
+
+                return `
+                <article class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Dish Image with CSS Gradient Fallback -->
+                        <div class="relative h-48 bg-gradient-to-br ${item.fallbackGradient} overflow-hidden">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                 onerror="this.style.display='none'">
+                            
+                            <!-- Top Badges -->
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                                ${item.bestseller 
+                                    ? `<span class="px-2.5 py-1 rounded-lg bg-amberwarm text-charcoal text-[10px] font-extrabold uppercase tracking-wider shadow">★ Bestseller</span>` 
+                                    : `<span></span>`}
+                                <span class="px-2.5 py-1 rounded-lg bg-charcoal/80 backdrop-blur-md text-white text-[11px] font-bold flex items-center gap-1">
+                                    <i class="fa-regular fa-clock text-amberwarm"></i> ${item.deliveryTime} mins
+                                </span>
+                            </div>
+
+                            <!-- Restaurant Pill at bottom left -->
+                            <div class="absolute bottom-2.5 left-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-xs text-charcoal text-[11px] font-bold shadow-sm">
+                                    ${item.restaurant}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Dish Info -->
+                        <div class="p-4 pb-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="${vegClass}" title="${item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${item.category}</span>
+                                </div>
+                                <div class="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
+                                    <span>${item.rating}</span>
+                                    <i class="fa-solid fa-star text-[10px]"></i>
+                                </div>
+                            </div>
+
+                            <h3 class="font-display font-bold text-base sm:text-lg text-charcoal mt-1.5 leading-snug group-hover:text-saffron-600 transition-colors">
+                                ${item.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                                ${item.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Price & Interactive ADD / Stepper Footer -->
+                    <div class="px-4 py-3.5 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-semibold text-slate-400 block">Price</span>
+                            <span class="font-display font-extrabold text-lg text-charcoal">₹${item.price}</span>
+                        </div>
+
+                        ${qty === 0 ? `
+                            <button onclick="updateItemQty(${item.id}, 1)" 
+                                    class="px-5 py-2 rounded-xl bg-saffron-50 hover:bg-saffron-500 text-saffron-600 hover:text-white border border-saffron-200 hover:border-saffron-500 font-display font-extrabold text-xs uppercase tracking-wider shadow-xs transition-all active:scale-95 cursor-pointer">
+                                ADD <i class="fa-solid fa-plus ml-1"></i>
+                            </button>
+                        ` : `
+                            <div class="flex items-center bg-saffron-500 text-white rounded-xl shadow-md shadow-saffron-500/25 overflow-hidden">
+                                <button onclick="updateItemQty(${item.id}, -1)" aria-label="Decrease quantity" class="px-3 py-2 hover:bg-saffron-600 font-bold text-xs transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="px-2.5 font-display font-extrabold text-sm">${qty}</span>
+                                <button onclick="updateItemQty(${item.id}, 1)" aria-label="Increase quantity" class="px-3 py-2 hover:bg-saffron-600 font-bold text-xs transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        /* ----------------------------------------------------------------------
+           5. CART & BILLING LOGIC
+        ---------------------------------------------------------------------- */
+        window.updateItemQty = function(itemId, delta) {
+            const currentQty = state.cart[itemId] || 0;
+            const newQty = currentQty + delta;
+            const itemObj = menuItems.find(i => i.id === itemId);
+
+            if (newQty <= 0) {
+                delete state.cart[itemId];
+                if (itemObj) showToast(`Removed ${itemObj.name} from cart`, 'info');
+            } else {
+                state.cart[itemId] = newQty;
+                if (currentQty === 0 && itemObj) {
+                    showToast(`Added ${itemObj.name} to cart!`, 'success');
+                }
+            }
+
+            saveCart();
+            renderFoodGrid();
+            updateCartUI();
+        };
+
+        function calculateBill() {
+            let itemTotal = 0;
+            let totalCount = 0;
+
+            Object.entries(state.cart).forEach(([id, qty]) => {
+                const dish = menuItems.find(m => m.id === Number(id));
+                if (dish) {
+                    itemTotal += dish.price * qty;
+                    totalCount += qty;
+                }
+            });
+
+            // Delivery Fee: ₹30 standard, FREE if itemTotal >= ₹299 or promo 'FREEDEL'
+            let deliveryFee = itemTotal > 0 ? (itemTotal >= 299 ? 0 : 30) : 0;
+            if (state.appliedPromo === 'FREEDEL') {
+                deliveryFee = 0;
+            }
+
+            // Discount calculation
+            let discount = 0;
+            if (state.appliedPromo === 'SWAAD50' && itemTotal > 0) {
+                discount = Math.min(Math.round(itemTotal * 0.5), 150);
+            }
+
+            // 5% GST on discounted item total
+            const taxableAmount = Math.max(0, itemTotal - discount);
+            const gst = Math.round(taxableAmount * 0.05);
+
+            const grandTotal = taxableAmount + deliveryFee + gst;
+
+            return { itemTotal, totalCount, deliveryFee, discount, gst, grandTotal };
+        }
+
+        function updateCartUI() {
+            const { itemTotal, totalCount, deliveryFee, discount, gst, grandTotal } = calculateBill();
+
+            // Update navbar badge & drawer badge
+            document.getElementById('nav-cart-count').textContent = totalCount;
+            document.getElementById('drawer-cart-badge').textContent = totalCount;
+
+            // Update mobile floating cart bar
+            const floatingBar = document.getElementById('floating-cart-bar');
+            if (totalCount > 0) {
+                floatingBar.classList.remove('hidden');
+                document.getElementById('floating-item-count').textContent = `${totalCount} ${totalCount === 1 ? 'Item' : 'Items'}`;
+                document.getElementById('floating-total-price').textContent = `₹${grandTotal}`;
+            } else {
+                floatingBar.classList.add('hidden');
+            }
+
+            // Toggle empty vs filled cart view
+            const emptyView = document.getElementById('empty-cart-view');
+            const filledView = document.getElementById('filled-cart-view');
+
+            if (totalCount === 0) {
+                emptyView.classList.remove('hidden');
+                filledView.classList.add('hidden');
+                state.appliedPromo = null;
+                return;
+            }
+
+            emptyView.classList.add('hidden');
+            filledView.classList.remove('hidden');
+
+            // Free Delivery Banner Progress
+            const freeDelText = document.getElementById('free-delivery-text');
+            if (deliveryFee === 0) {
+                freeDelText.innerHTML = `Yay! You unlocked <span class="underline">FREE Delivery</span> on this order!`;
+            } else {
+                const diff = 299 - itemTotal;
+                freeDelText.innerHTML = `Add items worth <span class="font-extrabold">₹${diff}</span> more for FREE Delivery!`;
+            }
+
+            // Render Cart Item Rows
+            const cartList = document.getElementById('cart-items-list');
+            cartList.innerHTML = Object.entries(state.cart).map(([id, qty]) => {
+                const dish = menuItems.find(m => m.id === Number(id));
+                if (!dish) return '';
+                const vegClass = dish.isVeg ? 'veg-badge' : 'nonveg-badge';
+
+                return `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                    <div class="flex items-start gap-2.5 flex-1 min-w-0">
+                        <span class="${vegClass} mt-1"></span>
+                        <div class="truncate">
+                            <h5 class="font-bold text-xs sm:text-sm text-charcoal truncate">${dish.name}</h5>
+                            <span class="text-xs font-semibold text-slate-500">₹${dish.price} × ${qty} = <strong class="text-charcoal">₹${dish.price * qty}</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center bg-slate-100 rounded-xl border border-slate-200">
+                        <button onclick="updateItemQty(${dish.id}, -1)" class="px-2.5 py-1.5 text-saffron-600 hover:bg-slate-200 rounded-l-xl font-bold text-xs cursor-pointer">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="px-2 font-extrabold text-xs text-charcoal">${qty}</span>
+                        <button onclick="updateItemQty(${dish.id}, 1)" class="px-2.5 py-1.5 text-saffron-600 hover:bg-slate-200 rounded-r-xl font-bold text-xs cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            // Update Bill Summary Numbers
+            document.getElementById('bill-item-total').textContent = `₹${itemTotal}`;
+            document.getElementById('bill-delivery-fee').innerHTML = deliveryFee === 0 
+                ? `<span class="text-emerald-600 font-bold">FREE</span>` 
+                : `₹${deliveryFee}`;
+            document.getElementById('bill-gst').textContent = `₹${gst}`;
+
+            const discountRow = document.getElementById('bill-discount-row');
+            if (discount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('bill-discount').textContent = `-₹${discount}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('bill-grand-total').textContent = `₹${grandTotal}`;
+            document.getElementById('checkout-btn-total').textContent = `₹${grandTotal}`;
+        }
+
+        /* ----------------------------------------------------------------------
+           6. PROMO CODES & CLIPBOARD HELPER
+        ---------------------------------------------------------------------- */
+        const promoInput = document.getElementById('promo-input');
+        const appliedPromoTag = document.getElementById('applied-promo-tag');
+        const appliedPromoDesc = document.getElementById('applied-promo-desc');
+
+        function applyPromoCode(rawCode) {
+            const code = rawCode.trim().toUpperCase();
+            if (code === 'SWAAD50') {
+                state.appliedPromo = 'SWAAD50';
+                appliedPromoDesc.textContent = 'SWAAD50 Applied (50% OFF up to ₹150)';
+                appliedPromoTag.classList.remove('hidden');
+                appliedPromoTag.classList.add('flex');
+                showToast('Coupon SWAAD50 applied! You saved 50%!', 'success');
+                updateCartUI();
+            } else if (code === 'FREEDEL') {
+                state.appliedPromo = 'FREEDEL';
+                appliedPromoDesc.textContent = 'FREEDEL Applied (Zero Delivery Fee)';
+                appliedPromoTag.classList.remove('hidden');
+                appliedPromoTag.classList.add('flex');
+                showToast('Coupon FREEDEL applied! Free delivery unlocked!', 'success');
+                updateCartUI();
+            } else {
+                showToast('Invalid promo code. Try SWAAD50 or FREEDEL', 'error');
+            }
+        }
+
+        document.getElementById('apply-promo-btn').addEventListener('click', () => {
+            applyPromoCode(promoInput.value);
+        });
+
+        document.getElementById('remove-promo-btn').addEventListener('click', () => {
+            state.appliedPromo = null;
+            promoInput.value = '';
+            appliedPromoTag.classList.add('hidden');
+            appliedPromoTag.classList.remove('flex');
+            updateCartUI();
+            showToast('Coupon removed', 'info');
+        });
+
+        // Copy Promo Code Button in Hero Banner
+        document.getElementById('copy-promo-btn').addEventListener('click', function() {
+            const code = this.dataset.code;
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            promoInput.value = code;
+            showToast(`Copied "${code}"! Paste it in your cart at checkout.`, 'success');
+        });
+
+        /* ----------------------------------------------------------------------
+           7. DRAWER, FILTERS & LIVE ORDER TRACKING EVENTS
+        ---------------------------------------------------------------------- */
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+
+        function openCart() {
+            cartBackdrop.classList.remove('hidden');
+            cartDrawer.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartBackdrop.classList.add('hidden');
+            cartDrawer.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('open-cart-btn').addEventListener('click', openCart);
+        document.getElementById('mobile-floating-cart-btn').addEventListener('click', openCart);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        document.getElementById('browse-menu-btn').addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        // Category Pills Click
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                categoryPills.forEach(p => {
+                    p.classList.remove('bg-saffron-500', 'text-white', 'shadow-md', 'shadow-saffron-500/25');
+                    p.classList.add('bg-white', 'text-charcoal', 'border', 'border-slate-200');
+                });
+                pill.classList.remove('bg-white', 'text-charcoal', 'border', 'border-slate-200');
+                pill.classList.add('bg-saffron-500', 'text-white', 'shadow-md', 'shadow-saffron-500/25');
+
+                state.selectedCategory = pill.dataset.category;
+                renderFoodGrid();
+            });
+        });
+
+        // Search Inputs Sync
+        function handleSearch(val) {
+            state.searchQuery = val;
+            searchInput.value = val;
+            mobileSearchInput.value = val;
+            clearSearchBtn.classList.toggle('hidden', val.length === 0);
+            renderFoodGrid();
+        }
+
+        searchInput.addEventListener('input', e => handleSearch(e.target.value));
+        mobileSearchInput.addEventListener('input', e => handleSearch(e.target.value));
+        clearSearchBtn.addEventListener('click', () => handleSearch(''));
+
+        // Pure Veg Toggle
+        vegToggle.addEventListener('change', e => {
+            state.pureVegOnly = e.target.checked;
+            renderFoodGrid();
+        });
+
+        // Bestseller Filter Toggle
+        bestsellerBtn.addEventListener('click', () => {
+            state.bestsellerOnly = !state.bestsellerOnly;
+            bestsellerBtn.classList.toggle('bg-amber-50', state.bestsellerOnly);
+            bestsellerBtn.classList.toggle('border-amber-500', state.bestsellerOnly);
+            bestsellerBtn.classList.toggle('text-amber-700', state.bestsellerOnly);
+            renderFoodGrid();
+        });
+
+        // Sort Select
+        sortSelect.addEventListener('change', e => {
+            state.sortBy = e.target.value;
+            renderFoodGrid();
+        });
+
+        // Reset Filters Button
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            state.selectedCategory = 'All';
+            state.searchQuery = '';
+            state.pureVegOnly = false;
+            state.bestsellerOnly = false;
+            state.sortBy = 'relevance';
+
+            searchInput.value = '';
+            mobileSearchInput.value = '';
+            vegToggle.checked = false;
+            sortSelect.value = 'relevance';
+            bestsellerBtn.classList.remove('bg-amber-50', 'border-amber-500', 'text-amber-700');
+            categoryPills[0].click();
+        });
+
+        // City Location Sync
+        const locationSelect = document.getElementById('location-select');
+        const mobileLocationSelect = document.getElementById('mobile-location-select');
+        function syncCity(city) {
+            state.city = city;
+            locationSelect.value = city;
+            mobileLocationSelect.value = city;
+            document.getElementById('hero-city-name').textContent = city;
+            showToast(`Delivery location set to ${city}`, 'info');
+        }
+        locationSelect.addEventListener('change', e => syncCity(e.target.value));
+        mobileLocationSelect.addEventListener('change', e => syncCity(e.target.value));
+
+        /* ----------------------------------------------------------------------
+           8. CHECKOUT & LIVE ANIMATED ORDER TRACKING MODAL
+        ---------------------------------------------------------------------- */
+        const trackingModal = document.getElementById('tracking-modal');
+        let trackingTimers = [];
+
+        document.getElementById('checkout-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const { grandTotal, totalCount } = calculateBill();
+            if (totalCount === 0) return;
+
+            const custName = document.getElementById('cust-name').value.trim();
+            const paymentMode = document.querySelector('input[name="payment"]:checked').value;
+            const orderId = 'SW' + Math.floor(1000 + Math.random() * 9000);
+
+            // Populate Tracking Modal
+            document.getElementById('track-order-id').textContent = orderId;
+            document.getElementById('track-cust-name').textContent = custName;
+            document.getElementById('track-payment-mode').textContent = paymentMode;
+            document.getElementById('track-total-paid').textContent = `₹${grandTotal}`;
+            document.getElementById('track-eta').textContent = '25 mins';
+
+            // Clear Cart & Close Drawer
+            state.cart = {};
+            state.appliedPromo = null;
+            saveCart();
+            renderFoodGrid();
+            updateCartUI();
+            closeCart();
+
+            // Open Tracking Modal & Start Live Progression Simulation
+            trackingModal.classList.remove('hidden');
+            trackingModal.classList.add('flex');
+            startLiveTrackingSimulation();
+        });
+
+        function startLiveTrackingSimulation() {
+            // Clear any previous timers
+            trackingTimers.forEach(t => clearTimeout(t));
+            trackingTimers = [];
+
+            const steps = ['step-2', 'step-3', 'step-4'];
+            steps.forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.add('opacity-50');
+                const dot = el.querySelector('.step-dot');
+                dot.classList.remove('bg-emerald-500', 'bg-saffron-500', 'pulse-saffron');
+                dot.classList.add('bg-slate-300');
+            });
+
+            // Step 2: Preparing after 2.5s
+            trackingTimers.push(setTimeout(() => {
+                activateTrackingStep('step-2', 'bg-saffron-500 pulse-saffron');
+                document.getElementById('track-eta').textContent = '18 mins';
+            }, 2500));
+
+            // Step 3: Out for delivery after 6s
+            trackingTimers.push(setTimeout(() => {
+                completeTrackingStep('step-2');
+                activateTrackingStep('step-3', 'bg-saffron-500 pulse-saffron');
+                document.getElementById('track-eta').textContent = '7 mins';
+            }, 6000));
+
+            // Step 4: Delivered after 10.5s
+            trackingTimers.push(setTimeout(() => {
+                completeTrackingStep('step-3');
+                completeTrackingStep('step-4');
+                document.getElementById('track-eta').textContent = 'Arrived!';
+                showToast('Your Swaad Express order has arrived! Bon Appétit!', 'success');
+            }, 10500));
+        }
+
+        function activateTrackingStep(stepId, activeClasses) {
+            const el = document.getElementById(stepId);
+            el.classList.remove('opacity-50');
+            const dot = el.querySelector('.step-dot');
+            dot.classList.remove('bg-slate-300');
+            activeClasses.split(' ').forEach(c => dot.classList.add(c));
+        }
+
+        function completeTrackingStep(stepId) {
+            const el = document.getElementById(stepId);
+            el.classList.remove('opacity-50');
+            const dot = el.querySelector('.step-dot');
+            dot.classList.remove('bg-slate-300', 'bg-saffron-500', 'pulse-saffron');
+            dot.classList.add('bg-emerald-500');
+        }
+
+        function closeTrackingModal() {
+            trackingModal.classList.add('hidden');
+            trackingModal.classList.remove('flex');
+        }
+
+        document.getElementById('close-tracking-btn').addEventListener('click', closeTrackingModal);
+        document.getElementById('order-more-btn').addEventListener('click', closeTrackingModal);
+
+        /* ----------------------------------------------------------------------
+           9. TOAST NOTIFICATION UTILITY
+        ---------------------------------------------------------------------- */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgColors = {
+                success: 'bg-charcoal border-l-4 border-emerald-500 text-white',
+                error: 'bg-charcoal border-l-4 border-rose-500 text-white',
+                info: 'bg-charcoal border-l-4 border-amberwarm text-white'
+            };
+
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-bell text-amberwarm'
+            };
+
+            toast.className = `${bgColors[type]} px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-y-4 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Initial Render on Load
+        renderFoodGrid();
+        updateCartUI();
+    </script>
+</body>
+</html>
